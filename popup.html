@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Speed Controller</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon48.png" alt="" class="logo" />
+          <div>
+            <h1>Video Speed</h1>
+            <p id="hostLabel" class="host">Checking tab…</p>
+          </div>
+        </div>
+        <label class="switch" title="Enable or disable on this site">
+          <input type="checkbox" id="siteEnabledToggle" />
+          <span class="slider-track"></span>
+        </label>
+      </header>
+
+      <div id="unsupportedNotice" class="notice hidden">
+        Open a web page with video or audio content to control playback speed.
+      </div>
+
+      <main id="controlsArea">
+        <section class="speed-card">
+          <div class="speed-row">
+            <button type="button" id="decBtn" class="circle-btn" title="Decrease speed">−</button>
+            <div class="speed-display">
+              <span id="speedValue">1x</span>
+              <button type="button" id="resetBtn" class="reset-link">Reset 1x</button>
+            </div>
+            <button type="button" id="incBtn" class="circle-btn" title="Increase speed">+</button>
+          </div>
+
+          <input
+            type="range"
+            id="speedSlider"
+            min="0.25"
+            max="4"
+            step="0.05"
+            value="1"
+            aria-label="Playback speed"
+          />
+          <div class="range-labels">
+            <span>0.25x</span>
+            <span>1x</span>
+            <span>2x</span>
+            <span>3x</span>
+            <span>4x</span>
+          </div>
+
+          <div id="presetsGrid" class="presets-grid"></div>
+        </section>
+
+        <section class="status-bar">
+          <span id="mediaStatus" class="status-text">Scanning for videos…</span>
+          <button type="button" id="rescanBtn" class="mini-btn">Re-scan</button>
+        </section>
+
+        <section class="settings-card">
+          <label class="setting-row">
+            <span>
+              <strong>Lock speed</strong>
+              <small>Stop player from resetting back to 1x</small>
+            </span>
+            <input type="checkbox" id="lockSpeedToggle" />
+          </label>
+
+          <label class="setting-row">
+            <span>
+              <strong>On-page overlay</strong>
+              <small>Show floating speed pill on page</small>
+            </span>
+            <input type="checkbox" id="showOverlayToggle" />
+          </label>
+
+          <label class="setting-row">
+            <span>
+              <strong>Keyboard shortcuts</strong>
+              <small><code>[</code> / <code>]</code> or <code>S</code> / <code>D</code>, <code>R</code> reset</small>
+            </span>
+            <input type="checkbox" id="shortcutsToggle" />
+          </label>
+
+          <label class="setting-row">
+            <span>
+              <strong>Preserve audio pitch</strong>
+              <small>Keep voice natural at higher speeds</small>
+            </span>
+            <input type="checkbox" id="pitchToggle" />
+          </label>
+
+          <div class="setting-row">
+            <span>
+              <strong>Step size</strong>
+              <small>Increment for +/- and shortcuts</small>
+            </span>
+            <select id="stepSelect" aria-label="Step size">
+              <option value="0.1">0.1x</option>
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+            </select>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

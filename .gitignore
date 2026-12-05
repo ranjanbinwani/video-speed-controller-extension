@@ -1,0 +1,21 @@
+# Build & packaging artifacts
+dist/
+*.zip
+*.crx
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/settings.json
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temporary test profiles
+.tmp/
+vsc-test-*
